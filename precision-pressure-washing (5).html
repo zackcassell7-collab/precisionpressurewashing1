@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precision Pressure Washing — Wesley Chapel, FL</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0a1628;--navy-mid:#0f1e38;--navy-light:#162848;
+  --blue:#1565c0;--blue-bright:#1e88e5;
+  --cyan:#00b4d8;--cyan-light:#90e0ef;
+  --white:#f0f6ff;--gray:#8ea6c4;--gray-light:#c8daf0;
+  --accent:#00d4ff;--accent2:#0af;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 5rem;background:rgba(10,22,40,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,212,255,0.12)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:0.1em;color:var(--white);text-decoration:none}
+.nav-logo span{color:var(--accent)}
+nav ul{list-style:none;display:flex;gap:2.5rem;align-items:center}
+nav ul a{text-decoration:none;color:var(--gray);font-size:0.8rem;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s}
+nav ul a:hover{color:var(--accent)}
+.nav-cta{padding:0.55rem 1.4rem;background:var(--accent);color:var(--navy);font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;border-radius:2px;text-decoration:none;transition:background 0.2s}
+.nav-cta:hover{background:var(--cyan-light)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 5rem;position:relative;overflow:hidden;gap:4rem;padding-top:5rem}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 80% 40%,rgba(21,101,192,0.2) 0%,transparent 65%),radial-gradient(ellipse 50% 50% at 10% 90%,rgba(0,212,255,0.07) 0%,transparent 60%),var(--navy);z-index:0}
+.hero-grid-overlay{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:60px 60px;z-index:0}
+.hero-left{position:relative;z-index:1}
+.hero-right{position:relative;z-index:1;display:flex;flex-direction:column;gap:1.5rem}
+
+.eyebrow{font-size:0.72rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;display:flex;align-items:center;gap:0.7rem}
+.eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--accent)}
+
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,8vw,8.5rem);line-height:0.9;letter-spacing:0.02em;margin-bottom:1.5rem}
+.hero h1 em{color:var(--accent);font-style:normal}
+
+.hero-sub{font-size:1.05rem;font-weight:300;color:var(--gray);line-height:1.75;max-width:440px;margin-bottom:2rem}
+
+.pill-row{display:flex;gap:0.65rem;flex-wrap:wrap;margin-bottom:2.25rem}
+.pill{padding:0.4rem 1rem;border:1px solid rgba(0,212,255,0.25);border-radius:30px;font-size:0.75rem;font-weight:400;letter-spacing:0.06em;text-transform:uppercase;color:var(--cyan-light);background:rgba(0,212,255,0.05)}
+
+.cta-row{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.btn-p{display:inline-block;padding:0.95rem 2.4rem;background:var(--accent);color:var(--navy);font-weight:500;font-size:0.88rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:background 0.2s,transform 0.15s}
+.btn-p:hover{background:var(--cyan-light);transform:translateY(-2px)}
+.btn-g{display:inline-block;padding:0.95rem 2.4rem;border:1px solid rgba(255,255,255,0.18);color:var(--white);font-weight:400;font-size:0.88rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:border-color 0.2s,color 0.2s}
+.btn-g:hover{border-color:var(--accent);color:var(--accent)}
+
+/* hero right — stat cards */
+.hero-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.08)}
+.h-stat{background:var(--navy-mid);padding:1.75rem 1.5rem}
+.h-stat-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--accent);line-height:1;margin-bottom:0.3rem}
+.h-stat-label{font-size:0.78rem;color:var(--gray);font-weight:300;letter-spacing:0.05em;line-height:1.4}
+
+.hero-tagline{background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.15);padding:1.5rem;font-size:1rem;font-style:italic;font-weight:300;color:var(--gray-light);line-height:1.6;border-left:3px solid var(--accent)}
+
+/* ── TRUST BAR ── */
+.trust-bar{background:var(--navy-mid);border-top:1px solid rgba(0,212,255,0.08);border-bottom:1px solid rgba(0,212,255,0.08);padding:1.5rem 5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:0.75rem;font-size:0.82rem;color:var(--gray);font-weight:300;letter-spacing:0.04em}
+.trust-icon{font-size:1.1rem}
+.trust-divider{width:1px;height:28px;background:rgba(0,212,255,0.12);flex-shrink:0}
+
+/* ── SECTION BASE ── */
+.section{padding:7rem 5rem}
+.section-label{font-size:0.72rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem;display:flex;align-items:center;gap:0.7rem}
+.section-label::before{content:'';display:block;width:22px;height:1px;background:var(--accent)}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,4.5vw,4rem);letter-spacing:0.03em;line-height:1;margin-bottom:1rem}
+.section-desc{color:var(--gray);font-size:0.98rem;font-weight:300;line-height:1.75;max-width:540px;margin-bottom:3.5rem}
+
+/* ── SERVICES ── */
+.services-bg{background:var(--navy)}
+.services-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:3rem}
+.services-header-right{display:flex;flex-direction:column;gap:1rem;align-items:flex-end;justify-content:flex-end}
+.services-note{font-size:0.85rem;color:var(--gray);font-weight:300;text-align:right;max-width:280px;line-height:1.6}
+
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.07)}
+.svc{background:var(--navy-mid);padding:3rem;position:relative;overflow:hidden;transition:background 0.25s}
+.svc::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--accent);transition:height 0.35s ease}
+.svc:hover::before{height:100%}
+.svc:hover{background:var(--navy-light)}
+.svc-num{font-family:'Bebas Neue',sans-serif;font-size:5rem;color:rgba(0,212,255,0.06);position:absolute;top:1rem;right:1.5rem;line-height:1}
+.svc-icon{font-size:2rem;margin-bottom:1.25rem;display:block}
+.svc h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.05em;margin-bottom:0.75rem}
+.svc-desc{color:var(--gray);font-size:0.9rem;line-height:1.75;font-weight:300;margin-bottom:1.5rem}
+.svc-details{display:flex;flex-direction:column;gap:0.5rem}
+.svc-detail{font-size:0.8rem;color:var(--cyan-light);display:flex;align-items:center;gap:0.5rem;font-weight:300}
+.svc-detail::before{content:'→';color:var(--accent);font-size:0.75rem}
+
+/* ── HOW IT WORKS ── */
+.how-bg{background:var(--navy-mid)}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.steps-grid::before{content:'';position:absolute;top:2.5rem;left:12%;right:12%;height:1px;background:linear-gradient(90deg,var(--accent),rgba(0,212,255,0.2));z-index:0}
+.step{padding:0 2rem 0 0;position:relative;z-index:1}
+.step-num{width:48px;height:48px;border-radius:50%;background:var(--navy);border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--accent);margin-bottom:1.5rem}
+.step h4{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.05em;margin-bottom:0.6rem}
+.step p{color:var(--gray);font-size:0.85rem;line-height:1.7;font-weight:300}
+
+/* ── WHY US ── */
+.why-bg{background:var(--navy)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.why-list{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem}
+.why-item{display:grid;grid-template-columns:3rem 1fr;gap:1rem;align-items:start;padding:1.5rem;border:1px solid rgba(0,212,255,0.09);background:rgba(0,212,255,0.02);transition:border-color 0.2s}
+.why-item:hover{border-color:rgba(0,212,255,0.25)}
+.why-item-icon{width:3rem;height:3rem;background:rgba(0,212,255,0.1);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.why-item h4{font-weight:500;font-size:0.95rem;margin-bottom:0.35rem;color:var(--white)}
+.why-item p{color:var(--gray);font-size:0.85rem;font-weight:300;line-height:1.6}
+.why-visual{display:flex;flex-direction:column;gap:1.5rem}
+.why-big-card{background:var(--navy-mid);border:1px solid rgba(0,212,255,0.12);padding:3rem;text-align:center}
+.why-big-card .big-num{font-family:'Bebas Neue',sans-serif;font-size:6rem;color:var(--accent);line-height:1}
+.why-big-card p{color:var(--gray);font-size:0.85rem;font-weight:300;margin-top:0.5rem;line-height:1.5}
+.why-small-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(0,212,255,0.07)}
+.why-small{background:var(--navy-mid);padding:1.5rem;text-align:center}
+.why-small .snum{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--accent);line-height:1}
+.why-small p{color:var(--gray);font-size:0.78rem;font-weight:300;margin-top:0.3rem}
+
+/* ── ABOUT ── */
+.about-bg{background:var(--navy-mid)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.about-left{padding:7rem 5rem;display:flex;flex-direction:column;justify-content:center}
+.about-right{background:linear-gradient(135deg,rgba(21,101,192,0.15),rgba(0,212,255,0.05));display:flex;flex-direction:column;justify-content:center;padding:5rem 4rem;gap:1.5rem}
+
+.founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(0,212,255,0.1);margin-top:0.5rem}
+.founder{background:var(--navy);padding:2rem;text-align:center;transition:background 0.2s}
+.founder:hover{background:var(--navy-light)}
+.founder-avatar{width:70px;height:70px;border-radius:50%;background:rgba(0,212,255,0.1);border:2px solid rgba(0,212,255,0.3);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--accent);margin:0 auto 1rem}
+.founder-name{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.05em;margin-bottom:0.2rem}
+.founder-tag{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--accent);margin-bottom:0.9rem}
+.founder-phone{display:inline-flex;align-items:center;gap:0.4rem;color:var(--gray-light);font-size:0.9rem;font-weight:300;text-decoration:none;transition:color 0.2s;background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.15);padding:0.45rem 0.85rem;border-radius:2px}
+.founder-phone:hover{color:var(--accent);border-color:rgba(0,212,255,0.4)}
+
+.about-feature-list{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.af{display:flex;align-items:flex-start;gap:0.85rem}
+.af-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:0.45rem;flex-shrink:0}
+.af strong{display:block;color:var(--white);font-weight:500;font-size:0.9rem;margin-bottom:0.15rem}
+.af p{color:var(--gray);font-size:0.85rem;font-weight:300;line-height:1.6}
+
+.about-quote{background:rgba(0,0,0,0.25);border-left:3px solid var(--accent);padding:1.5rem 2rem;font-style:italic;font-weight:300;color:var(--gray-light);font-size:0.95rem;line-height:1.7}
+.about-quote cite{display:block;margin-top:0.75rem;font-style:normal;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--accent)}
+
+/* ── AREA ── */
+.area-bg{background:var(--navy)}
+.area-inner{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-top:2.5rem}
+.area-main{background:var(--navy-mid);border:1px solid rgba(0,212,255,0.12);padding:3rem}
+.area-main h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.05em;margin-bottom:1rem}
+.area-main p{color:var(--gray);font-size:0.92rem;font-weight:300;line-height:1.75;margin-bottom:1.5rem}
+.area-tags{display:flex;gap:0.65rem;flex-wrap:wrap}
+.area-tag{padding:0.35rem 0.9rem;border:1px solid rgba(0,212,255,0.2);font-size:0.75rem;color:var(--cyan-light);letter-spacing:0.05em}
+
+.area-side{display:flex;flex-direction:column;gap:1.5rem}
+.area-card{background:var(--navy-mid);border:1px solid rgba(0,212,255,0.08);padding:1.75rem}
+.area-card-icon{font-size:1.5rem;margin-bottom:0.75rem;display:block}
+.area-card h4{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.05em;margin-bottom:0.5rem}
+.area-card p{color:var(--gray);font-size:0.85rem;font-weight:300;line-height:1.6}
+
+/* ── CTA BANNER ── */
+.cta-banner{background:var(--navy-mid);border-top:1px solid rgba(0,212,255,0.1);border-bottom:1px solid rgba(0,212,255,0.1);padding:6rem 5rem;text-align:center;position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(0,212,255,0.07) 0%,transparent 70%)}
+.cta-banner h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,6vw,5.5rem);letter-spacing:0.03em;margin-bottom:1rem;position:relative}
+.cta-banner h2 em{color:var(--accent);font-style:normal}
+.cta-banner p{color:var(--gray);font-size:1rem;font-weight:300;max-width:500px;margin:0 auto 2.5rem;line-height:1.7;position:relative}
+.cta-phones{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-top:2.5rem;position:relative}
+.cta-phone-card{background:var(--navy);border:1px solid rgba(0,212,255,0.18);padding:1.5rem 2.5rem;text-align:center;transition:border-color 0.2s}
+.cta-phone-card:hover{border-color:rgba(0,212,255,0.45)}
+.cpn{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:0.1em;color:var(--gray);margin-bottom:0.4rem}
+.cpp{font-size:1.5rem;font-weight:300;color:var(--accent);text-decoration:none;display:block;transition:color 0.2s}
+.cpp:hover{color:var(--cyan-light)}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);border-top:1px solid rgba(0,212,255,0.1);padding:5rem 5rem 2.5rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem}
+.footer-brand .logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.1em;color:var(--white);margin-bottom:1rem;display:block}
+.footer-brand .logo span{color:var(--accent)}
+.footer-brand p{color:var(--gray);font-size:0.85rem;font-weight:300;line-height:1.7;max-width:240px;margin-bottom:1.5rem}
+.footer-badge{display:inline-block;padding:0.35rem 0.9rem;border:1px solid rgba(0,212,255,0.2);font-size:0.72rem;color:var(--cyan-light);letter-spacing:0.1em;text-transform:uppercase}
+.footer-col h5{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.2em;color:var(--accent);margin-bottom:1.25rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.65rem}
+.footer-col ul li{color:var(--gray);font-size:0.85rem;font-weight:300}
+.footer-col ul a{color:var(--gray);text-decoration:none;font-size:0.85rem;font-weight:300;transition:color 0.2s}
+.footer-col ul a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid rgba(0,212,255,0.07);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{color:rgba(142,166,196,0.5);font-size:0.78rem}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(0,212,255,0.2),transparent);margin:0 5rem}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}nav ul{display:none}
+  .hero{grid-template-columns:1fr;padding:6rem 1.5rem 4rem;gap:3rem}
+  .hero-right{display:none}
+  .section,.about-left{padding:5rem 1.5rem}
+  .services-header{grid-template-columns:1fr}
+  .services-header-right{align-items:flex-start}
+  .services-grid,.why-grid,.about-grid,.area-inner,.footer-grid{grid-template-columns:1fr}
+  .about-right{padding:3rem 1.5rem}
+  .steps-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .steps-grid::before{display:none}
+  .cta-banner{padding:4rem 1.5rem}
+  footer{padding:4rem 1.5rem 2rem}
+  .trust-bar{padding:1.5rem}
+  .divider{margin:0 1.5rem}
+  .founders-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Precision<span>.</span></a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">Process</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#area">Service Area</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+
+  <div class="hero-left">
+    <div class="eyebrow">Wesley Chapel, Florida</div>
+    <h1>Precision<br><em>Pressure</em><br>Washing</h1>
+    <p class="hero-sub">Professional exterior cleaning for driveways, patios, sidewalks, and trash cans — handled by two dedicated local students who treat every property like their own.</p>
+    <div class="pill-row">
+      <span class="pill">Driveways</span>
+      <span class="pill">Patios</span>
+      <span class="pill">Sidewalks</span>
+      <span class="pill">Trash Cans</span>
+      <span class="pill">Free Quotes</span>
+    </div>
+    <div class="cta-row">
+      <a href="#contact" class="btn-p">Get a Free Quote</a>
+      <a href="#services" class="btn-g">Our Services ↓</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-stat-grid">
+      <div class="h-stat">
+        <div class="h-stat-num">100%</div>
+        <div class="h-stat-label">Satisfaction guaranteed on every job</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num">4</div>
+        <div class="h-stat-label">Core services to clean your whole property</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num">$0</div>
+        <div class="h-stat-label">Cost to get a quote — always free, no pressure</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num">LOCAL</div>
+        <div class="h-stat-label">Based in Estancia, serving the neighborhood</div>
+      </div>
+    </div>
+    <div class="hero-tagline">
+      "We're two high school students who take serious pride in our work. When we leave your property, you'll see the difference immediately."
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">✓</span> Free estimates, no obligation</div>
+  <div class="trust-divider"></div>
+  <div class="trust-item"><span class="trust-icon">📍</span> Estancia & Wesley Chapel, FL</div>
+  <div class="trust-divider"></div>
+  <div class="trust-item"><span class="trust-icon">⚡</span> Same-week scheduling available</div>
+  <div class="trust-divider"></div>
+  <div class="trust-item"><span class="trust-icon">🎓</span> High school–owned & operated</div>
+  <div class="trust-divider"></div>
+  <div class="trust-item"><span class="trust-icon">💬</span> Call or text us directly — no middleman</div>
+</div>
+
+<!-- SERVICES -->
+<section class="section services-bg" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-desc">Every surface gets our full attention. We use high-pressure equipment to cut through years of buildup and leave your property looking like new — guaranteed.</p>
+    </div>
+    <div class="services-header-right">
+      <p class="services-note">Not sure what you need? Text us a photo and we'll tell you exactly what we can do for you.</p>
+      <a href="#contact" class="btn-p" style="margin-top:0.5rem">Text Us a Photo →</a>
+    </div>
+  </div>
+
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <span class="svc-icon">🚗</span>
+      <h3>Driveways</h3>
+      <p class="svc-desc">Oil stains, tire marks, and years of grime embedded into concrete or pavers don't stand a chance. We restore your driveway to its original color and protect the surface from further deterioration.</p>
+      <div class="svc-details">
+        <span class="svc-detail">Removes oil & tire stains</span>
+        <span class="svc-detail">Concrete, brick & paver-friendly</span>
+        <span class="svc-detail">Improves curb appeal instantly</span>
+        <span class="svc-detail">Helps prevent long-term damage</span>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">02</div>
+      <span class="svc-icon">🌿</span>
+      <h3>Patios</h3>
+      <p class="svc-desc">Florida's humidity is brutal on patios. Mold, mildew, and algae build up fast — making surfaces slippery and unsightly. We blast it all away so you can actually enjoy your outdoor space again.</p>
+      <div class="svc-details">
+        <span class="svc-detail">Eliminates mold & mildew</span>
+        <span class="svc-detail">Safer, slip-free surface</span>
+        <span class="svc-detail">Works on pavers, concrete & tile</span>
+        <span class="svc-detail">Restores original color</span>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <span class="svc-icon">🏠</span>
+      <h3>Sidewalks</h3>
+      <p class="svc-desc">First impressions start at the curb. Dirty, stained sidewalks make any home look neglected. We strip away grime, organic growth, and discoloration to reveal clean, bright concrete.</p>
+      <div class="svc-details">
+        <span class="svc-detail">Removes dirt & organic growth</span>
+        <span class="svc-detail">Brightens concrete & pavers</span>
+        <span class="svc-detail">Front walk to back path</span>
+        <span class="svc-detail">Fast results, lasting clean</span>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">04</div>
+      <span class="svc-icon">🗑️</span>
+      <h3>Trash Cans</h3>
+      <p class="svc-desc">Regular trash cans harbor bacteria, odors, and sticky buildup that a garden hose can't touch. We deep-clean and sanitize your bins inside and out, leaving them smelling genuinely fresh.</p>
+      <div class="svc-details">
+        <span class="svc-detail">Inside & outside cleaned</span>
+        <span class="svc-detail">Removes bacteria & odors</span>
+        <span class="svc-detail">Any bin size</span>
+        <span class="svc-detail">Safe for household use after</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section class="section how-bg" id="how">
+  <div class="section-label">Our Process</div>
+  <h2 class="section-title">How It Works</h2>
+  <p class="section-desc">Getting your property cleaned is simple. Here's what to expect from the moment you reach out to when we pack up and leave.</p>
+
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>You Reach Out</h4>
+      <p>Call or text Ethan or Zack directly. No forms, no call centers. Describe what you need or send us a photo and we'll respond fast — usually within the hour.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Free Quote</h4>
+      <p>We give you a straight, honest price with no hidden fees. If we can swing by to take a look first, we will. No obligation, no pressure — just a fair number.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>We Show Up</h4>
+      <p>We arrive on time with our own equipment, ready to work. We handle everything from setup to cleanup so you don't have to lift a finger or move anything around.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>You're Impressed</h4>
+      <p>Walk through with us when we're done. If anything isn't right, we make it right before we leave. We want you to genuinely love the result — every single time.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY US -->
+<section class="section why-bg">
+  <div class="why-grid">
+    <div>
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">Local Kids Who Actually Care</h2>
+      <p class="section-desc">We're not a big franchise with rotating staff. We're two guys from Estancia who built this business from scratch and stake our reputation on every job.</p>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-item-icon">🤝</div>
+          <div>
+            <h4>You talk to us directly</h4>
+            <p>No call center, no dispatcher. You call or text Ethan or Zack and get an immediate, personal response. We know what's going on with your job because we're the ones doing it.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">📍</div>
+          <div>
+            <h4>We're your actual neighbors</h4>
+            <p>We live in this community. We go to school here. Our reputation lives here too — which means every job matters to us on a personal level, not just a professional one.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">💰</div>
+          <div>
+            <h4>Fair, honest pricing</h4>
+            <p>We have lower overhead than big companies, which means we can charge fair prices and still do incredible work. No surprise fees, no upsells — just the price we agreed on.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">⚡</div>
+          <div>
+            <h4>Fast turnaround</h4>
+            <p>We're flexible and easy to schedule. Most jobs can be done within the same week. If you need something quick, just ask — we'll do our best to make it happen.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual">
+      <div class="why-big-card">
+        <div class="big-num">100%</div>
+        <p>We don't leave until you're happy.<br>That's our only standard.</p>
+      </div>
+      <div class="why-small-grid">
+        <div class="why-small">
+          <div class="snum">2</div>
+          <p>Founders who do the work themselves</p>
+        </div>
+        <div class="why-small">
+          <div class="snum">$0</div>
+          <p>Cost for a quote — always free</p>
+        </div>
+        <div class="why-small">
+          <div class="snum">4</div>
+          <p>Specialized services for your property</p>
+        </div>
+        <div class="why-small">
+          <div class="snum">FL</div>
+          <p>Local to Estancia, Wesley Chapel</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="about-bg" id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Meet the Team</h2>
+      <p class="section-desc">Precision Pressure Washing was started by two Wesley Chapel high schoolers who wanted to build something real — a business they're proud of, right in their own backyard.</p>
+      <div class="about-feature-list">
+        <div class="af"><div class="af-dot"></div><div><strong>Entrepreneurial from day one</strong><p>We launched this business ourselves — no hand-holding. From buying equipment to managing scheduling, we do it all.</p></div></div>
+        <div class="af"><div class="af-dot"></div><div><strong>School + business balance</strong><p>We manage our schedules around school so we can show up reliably. Weekends and after school are our prime hours — and we love it.</p></div></div>
+        <div class="af"><div class="af-dot"></div><div><strong>Invested in the Estancia community</strong><p>We're proud to serve the neighborhood we grew up in. When your home looks great, we feel great about it too.</p></div></div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-quote">
+        "Every time we finish a job and see how clean everything looks, it reminds us why we started this. We just love seeing the before and after."
+        <cite>— Ethan &amp; Zack, Founders</cite>
+      </div>
+      <div class="founders-grid">
+        <div class="founder">
+          <div class="founder-avatar">E</div>
+          <div class="founder-name">Ethan</div>
+          <div class="founder-tag">Co-Founder</div>
+          <a href="tel:8135769915" class="founder-phone">📞 (813) 576-9915</a>
+        </div>
+        <div class="founder">
+          <div class="founder-avatar">Z</div>
+          <div class="founder-name">Zack</div>
+          <div class="founder-tag">Co-Founder</div>
+          <a href="tel:8134350830" class="founder-phone">📞 (813) 435-0830</a>
+        </div>
+      </div>
+      <p style="color:var(--gray);font-size:0.82rem;font-weight:300;line-height:1.6;text-align:center">High school students &amp; proud residents of Estancia, Wesley Chapel</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICE AREA -->
+<section class="section area-bg" id="area">
+  <div class="section-label">Where We Serve</div>
+  <h2 class="section-title">Service Area</h2>
+  <p class="section-desc">We're based in Estancia and focus on Wesley Chapel and nearby neighborhoods. Being local means we can get to you fast and keep our pricing fair.</p>
+  <div class="area-inner">
+    <div class="area-main">
+      <h3>Estancia — Wesley Chapel, FL</h3>
+      <p>Our primary service area is the Estancia neighborhood in Wesley Chapel, Florida. Since we live here, we're always close by and can often fit you in on short notice. We also serve surrounding neighborhoods in Wesley Chapel — if you're nearby, reach out and we'll let you know if we cover your area.</p>
+      <p>Being local isn't just a selling point for us — it's why we care so much. These are our streets, our neighbors, and our community. We take pride in keeping it clean.</p>
+      <div class="area-tags">
+        <span class="area-tag">📍 Estancia</span>
+        <span class="area-tag">📍 Wesley Chapel</span>
+        <span class="area-tag">📍 Surrounding Areas</span>
+      </div>
+    </div>
+    <div class="area-side">
+      <div class="area-card">
+        <span class="area-card-icon">⚡</span>
+        <h4>Fast Scheduling</h4>
+        <p>Because we're local, we can often schedule your service within the same week. Text us and we'll find a time that works.</p>
+      </div>
+      <div class="area-card">
+        <span class="area-card-icon">📞</span>
+        <h4>Not Sure If We Cover You?</h4>
+        <p>Just give us a call. If you're in or near Wesley Chapel, there's a good chance we can get to you. We'll always be straight with you.</p>
+      </div>
+      <div class="area-card">
+        <span class="area-card-icon">🤝</span>
+        <h4>Neighbors Helping Neighbors</h4>
+        <p>We're not a company from out of town. We're two students who live here and want to keep the community looking its best.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner" id="contact">
+  <h2>Ready for a <em>Cleaner</em><br>Property?</h2>
+  <p>Call or text us directly for a free, no-pressure quote. We'll get back to you fast and get you on the schedule.</p>
+  <div style="position:relative;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap">
+    <a href="#contact" class="btn-p">Get a Free Quote</a>
+    <a href="tel:8135769915" class="btn-g">Call Ethan</a>
+    <a href="tel:8134350830" class="btn-g">Call Zack</a>
+  </div>
+  <div class="cta-phones">
+    <div class="cta-phone-card">
+      <div class="cpn">Ethan</div>
+      <a href="tel:8135769915" class="cpp">(813) 576-9915</a>
+    </div>
+    <div class="cta-phone-card">
+      <div class="cpn">Zack</div>
+      <a href="tel:8134350830" class="cpp">(813) 435-0830</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Precision<span>.</span> Pressure Washing</span>
+      <p>Professional exterior cleaning for driveways, patios, sidewalks, and trash cans. Locally owned and operated by two Wesley Chapel high school students.</p>
+      <span class="footer-badge">🎓 Student-Owned Business</span>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li>Driveway Cleaning</li>
+        <li>Patio Washing</li>
+        <li>Sidewalk Cleaning</li>
+        <li>Trash Can Sanitizing</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">Our Process</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#area">Service Area</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li>Ethan: (813) 576-9915</li>
+        <li>Zack: (813) 435-0830</li>
+        <li>Wesley Chapel, FL</li>
+        <li>Estancia &amp; surrounding</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Precision Pressure Washing — Wesley Chapel, FL</p>
+    <p>Built by two students, for their community</p>
+  </div>
+</footer>
+
+</body>
+</html>
